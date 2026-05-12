@@ -1,0 +1,19 @@
+syntax = "proto3";
+
+package gateway;
+
+option go_package = "github.com/aaron/im/proto/gateway";
+
+// NotifyService is served by Gateway for other services to push notifications
+// to connected WebSocket clients.
+service NotifyService {
+  rpc PushNotification(PushNotificationRequest) returns (PushNotificationResponse);
+}
+
+message PushNotificationRequest {
+  repeated string user_ids = 1;
+  string type = 2;
+  map<string, string> data = 3;
+}
+
+message PushNotificationResponse {}

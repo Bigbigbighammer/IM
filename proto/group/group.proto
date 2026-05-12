@@ -1,0 +1,63 @@
+syntax = "proto3";
+
+package group;
+
+option go_package = "github.com/aaron/im/proto/group";
+
+message CreateGroupRequest {
+  string name = 1;
+  string owner_id = 2;
+  repeated string member_ids = 3;
+}
+
+message CreateGroupResponse {
+  string group_id = 1;
+}
+
+message GetGroupRequest {
+  string group_id = 1;
+}
+
+message GroupInfo {
+  string group_id = 1;
+  string name = 2;
+  string owner_id = 3;
+  int32 member_count = 4;
+  repeated string member_ids = 5;
+}
+
+message GetGroupResponse {
+  GroupInfo group = 1;
+}
+
+message AddMemberRequest {
+  string group_id = 1;
+  string user_id = 2;
+  string operator_id = 3;
+}
+
+message AddMemberResponse {}
+
+message RemoveMemberRequest {
+  string group_id = 1;
+  string user_id = 2;
+  string operator_id = 3;
+}
+
+message RemoveMemberResponse {}
+
+message GetGroupMembersRequest {
+  string group_id = 1;
+}
+
+message GetGroupMembersResponse {
+  repeated string member_ids = 1;
+}
+
+service GroupService {
+  rpc CreateGroup(CreateGroupRequest) returns (CreateGroupResponse);
+  rpc GetGroup(GetGroupRequest) returns (GetGroupResponse);
+  rpc AddMember(AddMemberRequest) returns (AddMemberResponse);
+  rpc RemoveMember(RemoveMemberRequest) returns (RemoveMemberResponse);
+  rpc GetGroupMembers(GetGroupMembersRequest) returns (GetGroupMembersResponse);
+}

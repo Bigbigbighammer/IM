@@ -1,0 +1,81 @@
+syntax = "proto3";
+
+package discovery;
+
+option go_package = "github.com/aaron/im/proto/discovery";
+
+message RegisterServiceRequest {
+  string service_name = 1;
+  string service_id = 2;
+  string addr = 3;
+}
+
+message RegisterServiceResponse {}
+
+message DeregisterServiceRequest {
+  string service_name = 1;
+  string service_id = 2;
+}
+
+message DeregisterServiceResponse {}
+
+message DiscoverRequest {
+  string service_name = 1;
+}
+
+message DiscoverResponse {
+  repeated string addrs = 1;
+}
+
+message RegisterRouteRequest {
+  string user_id = 1;
+  string device_id = 2;
+  string gateway_addr = 3;
+}
+
+message RegisterRouteResponse {}
+
+message DeregisterRouteRequest {
+  string user_id = 1;
+  string device_id = 2;
+}
+
+message DeregisterRouteResponse {}
+
+message LookupRouteRequest {
+  string user_id = 1;
+}
+
+message RouteEntry {
+  string device_id = 1;
+  string gateway_addr = 2;
+}
+
+message LookupRouteResponse {
+  repeated RouteEntry routes = 1;
+}
+
+message BatchLookupRouteRequest {
+  repeated string user_ids = 1;
+}
+
+message BatchLookupRouteResponse {
+  map<string, RouteEntryList> route_map = 1;
+}
+
+message RouteEntryList {
+  repeated RouteEntry routes = 1;
+}
+
+service DiscoveryService {
+  // Service registry
+  rpc RegisterService(RegisterServiceRequest) returns (RegisterServiceResponse);
+  rpc DeregisterService(DeregisterServiceRequest) returns (DeregisterServiceResponse);
+  rpc Discover(DiscoverRequest) returns (DiscoverResponse);
+
+  // User routing
+  rpc RegisterRoute(RegisterRouteRequest) returns (RegisterRouteResponse);
+  rpc DeregisterRoute(DeregisterRouteRequest) returns (DeregisterRouteResponse);
+  rpc LookupRoute(LookupRouteRequest) returns (LookupRouteResponse);
+  rpc BatchLookupRoute(BatchLookupRouteRequest) returns (BatchLookupRouteResponse);
+}

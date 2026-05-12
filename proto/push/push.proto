@@ -1,0 +1,20 @@
+syntax = "proto3";
+
+package push;
+
+option go_package = "github.com/aaron/im/proto/push";
+
+message PushNotificationRequest {
+  string user_id = 1;
+  string title = 2;
+  string body = 3;
+  map<string, string> extra = 4;
+}
+
+message PushNotificationResponse {
+  bool success = 1;
+}
+
+service PushService {
+  rpc PushNotification(PushNotificationRequest) returns (PushNotificationResponse);
+}

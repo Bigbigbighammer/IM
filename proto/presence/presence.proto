@@ -1,0 +1,57 @@
+syntax = "proto3";
+
+package presence;
+
+option go_package = "github.com/aaron/im/proto/presence";
+
+message SetOnlineRequest {
+  string user_id = 1;
+  string device_id = 2;
+  string gateway_addr = 3;
+}
+
+message SetOnlineResponse {}
+
+message SetOfflineRequest {
+  string user_id = 1;
+  string device_id = 2;
+}
+
+message SetOfflineResponse {}
+
+message GetOnlineDevicesRequest {
+  string user_id = 1;
+}
+
+message DeviceInfo {
+  string device_id = 1;
+  string gateway_addr = 2;
+}
+
+message GetOnlineDevicesResponse {
+  repeated DeviceInfo devices = 1;
+}
+
+message IsOnlineRequest {
+  string user_id = 1;
+}
+
+message IsOnlineResponse {
+  bool online = 1;
+}
+
+message BatchGetOnlineRequest {
+  repeated string user_ids = 1;
+}
+
+message BatchGetOnlineResponse {
+  map<string, bool> online_map = 1;
+}
+
+service PresenceService {
+  rpc SetOnline(SetOnlineRequest) returns (SetOnlineResponse);
+  rpc SetOffline(SetOfflineRequest) returns (SetOfflineResponse);
+  rpc GetOnlineDevices(GetOnlineDevicesRequest) returns (GetOnlineDevicesResponse);
+  rpc IsOnline(IsOnlineRequest) returns (IsOnlineResponse);
+  rpc BatchGetOnline(BatchGetOnlineRequest) returns (BatchGetOnlineResponse);
+}

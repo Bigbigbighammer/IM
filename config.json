@@ -1,0 +1,17 @@
+{
+  "server": {"addr": ":8082", "grpc_addr": ":50060", "service_id": "default-1", "machine_id": 1},
+  "mysql": {"dsn": "im:im123@tcp(localhost:3307)/im?charset=utf8mb4&parseTime=true&loc=Local", "max_open_conns": 100, "max_idle_conns": 10, "conn_max_lifetime_seconds": 3600},
+  "redis": {"addr": "localhost:6379", "password": "", "db": 0},
+  "kafka": {"brokers": ["localhost:9092"]},
+  "services": {
+    "gateway_grpc_addr": "localhost:50060",
+    "message_grpc_addr": "localhost:50061",
+    "group_grpc_addr": "localhost:50062",
+    "presence_grpc_addr": "localhost:50063",
+    "push_grpc_addr": "localhost:50064",
+    "auth_grpc_addr": "localhost:50065",
+    "discovery_grpc_addr": "localhost:50066",
+    "gateway_addr": "localhost:8082",
+    "auth_addr": "localhost:8081"
+  }
+}

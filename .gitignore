@@ -1,0 +1,36 @@
+# Binaries
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+/auth
+/discovery
+/gateway
+/group
+/message
+/presence
+/push
+
+# Go
+*.test
+*.out
+vendor/
+/tmp/
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Dependencies
+frontend/node_modules/
+frontend/package-lock.json
+
+# Claude
+.claude/

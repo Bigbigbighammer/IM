@@ -1,0 +1,17 @@
+{
+  "server": {"addr": "", "grpc_addr": ":50063", "service_id": "presence-1", "machine_id": 4},
+  "mysql": {"dsn": "", "max_open_conns": 0, "max_idle_conns": 0, "conn_max_lifetime_seconds": 0},
+  "redis": {"addr": "localhost:6379", "password": "", "db": 0},
+  "kafka": {"brokers": ["localhost:9092"]},
+  "services": {
+    "gateway_grpc_addr": "localhost:50060",
+    "message_grpc_addr": "localhost:50061",
+    "group_grpc_addr": "localhost:50062",
+    "presence_grpc_addr": "localhost:50063",
+    "push_grpc_addr": "localhost:50064",
+    "auth_grpc_addr": "localhost:50065",
+    "discovery_grpc_addr": "localhost:50066",
+    "gateway_addr": "localhost:8082",
+    "auth_addr": "localhost:8081"
+  }
+}
